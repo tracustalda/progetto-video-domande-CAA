@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I Miei Video e Giochi - CAA</title>
+    <style>
+        :root {
+            --bg-color: #FFFDF7;
+            --text-color: #2B2D42;
+            --card-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        body {
+            font-family: 'Trebuchet MS', 'Comic Sans MS', Arial, sans-serif;
+            background-color: var(--bg-color);
+            background-image: radial-gradient(#E2ECE9 2px, transparent 2px);
+            background-size: 30px 30px;
+            color: var(--text-color);
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 20px 10px;
+            gap: 12px;
+        }
+
+        header {
+            text-align: center;
+            background: #FFFFFF;
+            padding: 10px 28px;
+            border-radius: 28px;
+            border: 5px solid #4CC9F0;
+            box-shadow: var(--card-shadow);
+            flex-shrink: 0;
+        }
+
+        h1 {
+            font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+            letter-spacing: 1.5px;
+            color: #1D3557;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .subtitle {
+            font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+            color: #457B9D;
+            margin-top: 3px;
+            letter-spacing: 1px;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(200px, 1fr));
+            gap: 16px;
+            width: 100%;
+            max-width: 1020px;
+            flex: 1;
+            align-content: center;
+        }
+
+        .caa-card {
+            background: #FFFFFF;
+            border-radius: 28px;
+            padding: 14px 16px;
+            text-decoration: none;
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            border: 7px solid #CCCCCC;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            cursor: pointer;
+            min-height: 0;
+        }
+
+        .caa-card:hover,
+        .caa-card:focus-visible {
+            transform: translateY(-6px) scale(1.03);
+            box-shadow: 0 14px 24px rgba(0, 0, 0, 0.16);
+            outline: 4px solid #1D3557;
+            outline-offset: 2px;
+        }
+
+        .caa-card:active {
+            transform: scale(0.97);
+        }
+
+        .symbol-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(3.4rem, 7.5vh, 5.2rem);
+            line-height: 1;
+        }
+
+        .label {
+            font-size: clamp(1.25rem, 2.4vh, 1.75rem);
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            background: #F8F9FA;
+            width: 100%;
+            text-align: center;
+            padding: 7px 10px;
+            border-radius: 16px;
+            border: 3px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .card-mela { border-color: #E63946; background-color: #FFF5F5; }
+        .card-mela .label { color: #D62828; }
+
+        .card-pizza { border-color: #F77F00; background-color: #FFF9F0; }
+        .card-pizza .label { color: #E36414; }
+
+        .card-scoiattolo { border-color: #C67D3B; background-color: #FFF8F0; }
+        .card-scoiattolo .label { color: #8D4912; }
+
+        .card-gattino { border-color: #9B5DE5; background-color: #F8F2FF; }
+        .card-gattino .label { color: #7209B7; }
+
+        .card-topo { border-color: #6C757D; background-color: #F8F9FA; }
+        .card-topo .label { color: #495057; }
+
+        .card-peppa { border-color: #FF70A6; background-color: #FFF0F6; }
+        .card-peppa .label { color: #D81159; }
+
+        .credits {
+            font-size: 0.9rem;
+            color: #495057;
+            text-align: center;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            flex-shrink: 0;
+            padding-top: 2px;
+        }
+
+        .credits a {
+            color: #495057;
+            text-decoration: underline;
+        }
+
+        @media (max-width: 720px) {
+            body {
+                height: auto;
+                min-height: 100dvh;
+                justify-content: flex-start;
+                padding: 16px 14px 20px;
+            }
+
+            .grid-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+                flex: none;
+            }
+
+            .caa-card {
+                padding: 12px 10px;
+                border-width: 6px;
+            }
+
+            .symbol-box {
+                font-size: 3.4rem;
+            }
+
+            .label {
+                font-size: 1.2rem;
+            }
+
+            .credits {
+                margin-top: 12px;
+                gap: 8px 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🎬 SCEGLI E GUARDA 👆</h1>
+        <div class="subtitle">TOCCA UN'IMMAGINE PER INIZIARE</div>
+    </header>
+
+    <main class="grid-container">
+        <a href="mela.html" target="_blank" rel="noopener noreferrer" class="caa-card card-mela" data-parola="Mela">
+            <div class="symbol-box" aria-hidden="true">🍎</div>
+            <div class="label">MELA</div>
+        </a>
+
+        <a href="pizza.html" target="_blank" rel="noopener noreferrer" class="caa-card card-pizza" data-parola="Pizza">
+            <div class="symbol-box" aria-hidden="true">🍕</div>
+            <div class="label">PIZZA</div>
+        </a>
+
+        <a href="scoiattolo.html" target="_blank" rel="noopener noreferrer" class="caa-card card-scoiattolo" data-parola="Scoiattolo">
+            <div class="symbol-box" aria-hidden="true">🐿️</div>
+            <div class="label">SCOIATTOLO</div>
+        </a>
+
+        <a href="gattino.html" target="_blank" rel="noopener noreferrer" class="caa-card card-gattino" data-parola="Gattino">
+            <div class="symbol-box" aria-hidden="true">🐱</div>
+            <div class="label">GATTINO</div>
+        </a>
+
+        <a href="topo.html" target="_blank" rel="noopener noreferrer" class="caa-card card-topo" data-parola="Topo">
+            <div class="symbol-box" aria-hidden="true">🐭</div>
+            <div class="label">TOPO</div>
+        </a>
+
+        <a href="peppa.html" target="_blank" rel="noopener noreferrer" class="caa-card card-peppa" data-parola="Peppa">
+            <div class="symbol-box" aria-hidden="true">🐷</div>
+            <div class="label">PEPPA</div>
+        </a>
+    </main>
+
+    <footer class="credits">
+        <span>idea di Paola Barbon</span>
+        <span>Assistente CAA</span>
+        <a href="mailto:paola.barbon@gmail.com">paola.barbon@gmail.com</a>
+        <a href="https://paolacaa.carrd.co/" target="_blank" rel="noopener noreferrer">https://paolacaa.carrd.co/</a>
+    </footer>
+
+    <script>
+        (function () {
+            let vociItaliane = [];
+
+            function aggiornaVoci() {
+                if (!("speechSynthesis" in window)) return;
+                try {
+                    const tutte = window.speechSynthesis.getVoices() || [];
+                    vociItaliane = tutte.filter(function (v) {
+                        return v && v.lang && v.lang.toLowerCase().indexOf("it") === 0;
+                    });
+                } catch (_) {
+                    vociItaliane = [];
+                }
+            }
+
+            if ("speechSynthesis" in window) {
+                aggiornaVoci();
+                if (typeof window.speechSynthesis.addEventListener === "function") {
+                    window.speechSynthesis.addEventListener("voiceschanged", aggiornaVoci);
+                } else {
+                    window.speechSynthesis.onvoiceschanged = aggiornaVoci;
+                }
+            }
+
+            function pronunciaParola(parola) {
+                if (!parola || !("speechSynthesis" in window)) return;
+                try {
+                    window.speechSynthesis.cancel();
+                    const utterance = new SpeechSynthesisUtterance(parola);
+                    utterance.lang = "it-IT";
+                    utterance.rate = 0.9;
+                    utterance.pitch = 1.05;
+
+                    if (vociItaliane.length > 0) {
+                        utterance.voice = vociItaliane[0];
+                    }
+
+                    if (window.speechSynthesis.paused) {
+                        window.speechSynthesis.resume();
+                    }
+
+                    window.speechSynthesis.speak(utterance);
+                } catch (_) {
+                    // Ignora errori se la sintesi vocale non è disponibile
+                }
+            }
+
+            const schede = document.querySelectorAll(".caa-card");
+            schede.forEach(function (scheda) {
+                scheda.addEventListener("click", function () {
+                    const parola = scheda.getAttribute("data-parola") || "";
+                    pronunciaParola(parola);
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
